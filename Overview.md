@@ -7,4 +7,4 @@ Emulation performance is usually higher than that of QEMU TCG, thanks to a traci
 
 RVVM supports most host operating systems, including Linux, *BSD, Mac OS, Windows, Haiku. It works pretty much on any POSIX/Win32 host. It even works in [WASM](https://lekkit.github.io/test/index.html), albeit slowly due to lack of JIT, and on DOS (via [HX Extender](https://www.japheth.de/HX.html))
 
-Support for KVM on real RISC-V hardware is planned, but requires a board with Hypervisor extension for this development. In the meantime, a special kernel module is being developed to match native speeds without a Hypervisor-capable hardware: https://github.com/LekKit/shadow_pgt.
+Support for KVM on real RISC-V hardware is planned, but requires a board with Hypervisor extension for this development. In the meantime, a special kernel module is being developed to match native speeds without a Hypervisor-capable hardware: https://github.com/LekKit/shadow_pgt. It already allows to reach native execution speed on a VisionFive 2 in many benchmarks, but a lot of work still has to be done.
