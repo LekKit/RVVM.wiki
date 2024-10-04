@@ -19,7 +19,7 @@ Other means of enhancing security include strict codestyle & compiler warning po
 
 ## Features
 
-### Machine emulation:
+### Machine emulation
 - Fullly spec-compliant **rv64gcb** RISC-V CPU emulation with optional JIT acceleration, and a 32-bit RISC-V variant
 - SMP (multi-core) support, ACLINT MSWI/MTIMER, PLIC interrupt controller
 - PCIe Express bus
@@ -28,6 +28,13 @@ Other means of enhancing security include strict codestyle & compiler warning po
 - Framebuffer graphics (simplefb / EFIFB), VM display GUI
 - I2C-HID input devices, host cursor passthrough/grab modes
 - VFIO PCIe passthrough on Linux hosts (Allows GPU acceleration, access to host USB devices via XHCI passthrough)
+
+### Library API
+- Construct multiple virtual machines in one process
+- Per-machine options (Amount of RAM, cores, JIT cache)
+- HID, Framebuffer, Chardev APIs for custom GUI/Terminals
+- MMIO, DMA, interrupt APIs for implementing new devices
+- Device Tree generation
 
 ### Legacy (but still usable) features
 - PS2 input devices
