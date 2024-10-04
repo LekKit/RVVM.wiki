@@ -28,6 +28,8 @@ Other means of enhancing security include strict codestyle & compiler warning po
 - Framebuffer graphics (simplefb / EFIFB), VM display GUI
 - I2C-HID input devices, host cursor passthrough/grab modes
 - VFIO PCIe passthrough on Linux hosts (Allows GPU acceleration, access to host USB devices via XHCI passthrough)
+- NS16550A UART terminal, Goldfish & DS1742 Real-time clock, Syscon poweroff/reset
+- Firmware MTD flash device
 
 ### Library API
 - Construct multiple virtual machines in one process
