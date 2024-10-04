@@ -5,4 +5,4 @@ It also aims to run RISC-V applications on a foreign-arch host without full OS g
 
 Emulation performance is usually higher than that of QEMU TCG, thanks to a tracing RVJIT with better IR decisions and less guest instructions splitting. RVJIT supports x86_64, ARM64 backends, as well as a reference RISCV64 backend. Hosts without a JIT backend are using a slower, albeit still pretty optimized and portable interpreter.
 
-RVVM supports most host operating systems, including Linux, *BSD, Mac OS, Windows, Haiku. It works pretty much on any POSIX/Win32 host. It even works in [WASM](https://lekkit.github.io/test/index.html) and on DOS (via [HX Extender](https://www.japheth.de/HX.html))
+RVVM supports most host operating systems, including Linux, *BSD, Mac OS, Windows, Haiku. It works pretty much on any POSIX/Win32 host. It even works in [WASM](https://lekkit.github.io/test/index.html), albeit slowly due to lack of JIT, and on DOS (via [HX Extender](https://www.japheth.de/HX.html))
