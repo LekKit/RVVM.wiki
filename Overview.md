@@ -16,3 +16,21 @@ Support for KVM on real RISC-V hardware is planned, but requires a board with Hy
 To prevent theoretical VM escape vulnerabilities from being exploited, kernel-level isolation is implemented via means of seccomp on Linux and pledge() on OpenBSD. Additionally, any capabilities are dropped and the process switches into user `nobody`, on any POSIX OS. In future, more means of isolation can be implemented for Windows and other *BSD hosts.
 
 Other means of enhancing security include strict codestyle & compiler warning policies, extensive static analysis and use of sanitizers. Most codebase infrastructure is fuzzed locally.
+
+## Features
+
+### Machine emulation:
+- Fullly spec-compliant **rv64gcb** RISC-V CPU emulation with optional JIT acceleration, and a 32-bit RISC-V variant
+- SMP (multi-core) support, ACLINT MSWI/MTIMER, PLIC interrupt controller
+- PCIe Express bus
+- NVMe storage drives, TRIM support (Deallocate space on host), fast multi-threaded IO
+- Networking over Realtek RTL8169, userland TCP/IP networking stack with epoll/kqueue support
+- Framebuffer graphics (simplefb / EFIFB), VM display GUI
+- I2C-HID input devices, host cursor passthrough/grab modes
+- VFIO PCIe passthrough on Linux hosts (Allows GPU acceleration, access to host USB devices via XHCI passthrough)
+
+### Legacy (but still usable) features
+- PS2 input devices
+- IDE ATA storage disk
+- Linux TAP networking backend (See [#84](https://github.com/LekKit/RVVM/issues/84))
+- RVJIT backends for i386, arm32, riscv32 (Can only accelerate riscv32 guests, arm32 backend unmaintained)
