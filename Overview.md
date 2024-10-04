@@ -1,3 +1,8 @@
 ## Welcome to the RVVM wiki!
 
-**RVVM** is a virtual machine & emulator for RISC-V guests, which emphasizes on performance, security, lean code and portability. It already runs a lot of guest operating systems, including Linux, Haiku, FreeBSD, OpenBSD, etc. It also aims to run RISC-V applications on a foreign-arch host without full OS guest & isolation.
+**RVVM** is a virtual machine & emulator for RISC-V guests, which emphasizes on performance, security, lean code and portability. It already runs a lot of guest operating systems, including Linux, Haiku, FreeBSD, OpenBSD, etc.
+It also aims to run RISC-V applications on a foreign-arch host without full OS guest & isolation (Userland emulation).
+
+Emulation performance is usually higher than that of QEMU TCG, thanks to a tracing RVJIT with better IR decisions and less guest instructions splitting. RVJIT supports x86_64, ARM64 backends, as well as a reference RISCV64 backend. Hosts without a JIT backend are using a slower, albeit still pretty optimized and portable interpreter.
+
+RVVM supports most host operating systems, including Linux, *BSD, Mac OS, Windows, Haiku. It works pretty much on any POSIX/Win32 host. It even works in [WASM](https://lekkit.github.io/test/index.html) and on DOS (via [HX Extender](https://www.japheth.de/HX.html))
