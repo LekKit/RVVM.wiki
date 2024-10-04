@@ -35,6 +35,7 @@ Other means of enhancing security include strict codestyle & compiler warning po
 - HID, Framebuffer, Chardev APIs for custom GUI/Terminals
 - MMIO, DMA, interrupt APIs for implementing new devices
 - Device Tree generation
+- Userland emulation API (Run RISC-V thread contexts inside a host process)
 
 ### Legacy (but still usable) features
 - PS2 input devices
