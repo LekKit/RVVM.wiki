@@ -29,7 +29,7 @@ The same steps may be replicated using a MinGW build environment, such as [w64de
 
 ### Cross-compilation
 
-To cross-compile RVVM for a different architecture / operating system, simply pass the C compiler executable as `CC` variable.
+To cross-compile RVVM for a different host architecture / operating system, simply pass the C compiler executable as `CC` variable.
 
 Sometimes passing the `OS` varible may be needed if cross-compiling to an OS the build system doesn't recognize yet.
 
