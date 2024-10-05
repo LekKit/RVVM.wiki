@@ -6,7 +6,7 @@ You may obtain nightly CI build here: https://nightly.link/LekKit/RVVM/workflows
 
 ## Building RVVM using GNU Make (Recommended)
 
-Basic usage:
+Basic usage (Building a standalone VM binary):
 ```sh
 git clone https://github.com/LekKit/RVVM
 cd RVVM
