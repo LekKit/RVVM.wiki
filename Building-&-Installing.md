@@ -29,6 +29,24 @@ The same steps may be replicated using a MinGW build environment, such as [w64de
 
 ### Cross-compilation
 
+To cross-compile RVVM for a different architecture / operating system, simply pass the C compiler executable as `CC` variable.
+
+Sometimes passing the `OS` varible may be needed if cross-compiling to an OS the build system doesn't recognize yet.
+
+Examples:
+```sh
+make CC=x86_64-w64-mingw32-gcc
+```
+```sh
+make CC="zig cc -target aarch64-macos"
+```
+```
+make CC=riscv64-linux-gnu-gcc
+```
+```sh
+make CC=x86_64-unknown-redox OS=Redox
+```
+
 ## Building RVVM using CMake
 
 For some developers and environments it might be more convenient to use CMake:
