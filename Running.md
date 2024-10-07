@@ -35,7 +35,7 @@ Usage: rvvm <firmware> [-m 256M] [-k kernel] [-i drive.img] ...
     -h, -help        Show this help message
 ```
 
-Testing or development features:
+Testing or debugging features:
 ```
     -noisolation                   Disable seccomp/pledge isolation
     -nojit                         Disable RVJIT (For debug purposes, slow!)
