@@ -1,9 +1,15 @@
 ## Get binaries from CI
 
-Staging branch is continuously built in GitHub CI for Linux x86_64, Windows x86_64 and MacOS x86_64.
+Staging branch is continuously built in GitHub CI for Linux x86_64, Windows x86_64 and MacOS x86_64. Stable releases also include a binary build.
 
-You may obtain nightly CI build here: https://nightly.link/LekKit/RVVM/workflows/build/staging
+[![Artifacts](https://img.shields.io/badge/BIN-Artifacts-orange?style=for-the-badge)](https://nightly.link/LekKit/RVVM/workflows/build/staging) 
+[![Release](https://img.shields.io/badge/BIN-Release-green?style=for-the-badge)](https://github.com/LekKit/RVVM/releases) 
 
+## Installing packages for your distribution
+
+Officially maintained AUR packages exist (Staging `rvvm-git` and stable `rvvm`). 
+
+[![AUR](https://img.shields.io/badge/Arch%20Linux-AUR-blue?style=for-the-badge&logo=archlinux)](https://aur.archlinux.org/packages/rvvm-git) 
 ## Building RVVM using GNU Make (Recommended)
 
 Basic usage (Building a standalone VM binary):
