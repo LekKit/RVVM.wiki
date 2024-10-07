@@ -19,15 +19,27 @@ Usage: rvvm [bootrom] [-m 256M] [-k kernel] [-i drive.img] ...
     -rv32            Enable 32-bit RISC-V, 64-bit by default
     -cmdline    ...  Override default kernel command line
     -append     ...  Modify kernel command line
+    -res 1280x720    Set display(s) resolution
+    -poweroff_key    Send HID_KEY_POWER instead of exiting on GUI close
     -nvme       ...  Explicitly attach storage image as NVMe device
     -ata        ...  Explicitly attach storage image as ATA (IDE) device
+    -nogui           Disable display GUI
+    -nonet           Disable networking
+    -jitcache 16M    Per-core JIT cache size
     -serial     ...  Add more serial ports (Via pty/pipe path), or null
     -dtb        ...  Pass custom Device Tree Blob to the machine
     -dumpdtb    ...  Dump auto-generated DTB to file
-    -jitcache 16M    Per-core JIT cache size
-    -nojit           Disable RVJIT (For debug purposes)
-    -nogui           Disable display GUI
-    -nonet           Disable networking
     -v, -verbose     Enable verbose logging
     -h, -help        Show this help message
+```
+
+Testing or development features:
+```
+    -noisolation                   Disable seccomp/pledge isolation
+    -nojit                         Disable RVJIT (For debug purposes, slow!)
+    -rvjit_harvard                 Strict instruction cache flush checks (For guest debug, slow!)
+    -rvjit_disable_rwx             Force W^X JIT heap allocation
+    -rvjit_force_bmi2 [true/false] Force enable/disable BMI2 x86 extensions
+    -sv48                          Enable SV48 MMU pagetable scheme
+    -sv57                          Enable SV57 MMU pagetable scheme
 ```
