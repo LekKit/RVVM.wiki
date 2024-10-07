@@ -1,5 +1,7 @@
 ## Running RVVM
 
+Emscripten online demo (Very slow due to lack of JIT):
+
 [![Demo](https://img.shields.io/badge/Check%20it%20out-WASM%20Demo-red?style=for-the-badge)](https://lekkit.github.io/test/index.html)
 
 CLI Example: Launches a dual-core VM with 2 GiB of RAM, 1280x720 display.
