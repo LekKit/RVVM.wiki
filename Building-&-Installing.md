@@ -23,6 +23,45 @@ The build system supports disabling/enabling features via useflags. Invoke `make
 
 ![image](https://github.com/user-attachments/assets/eef9dc3d-786c-4255-9909-3ff9928d87bd)
 
+### Explaining useflags
+
+Useflags are enabling/disabling features in RVVM at build time, for debugging / native code size reduction / disabling features possibly not supported on some host system. Useflag value 0 means "disabled".
+
+
+List of useflags with their default values:
+```sh
+# CPU features
+USE_RV32=1 # Enable riscv32 CPU support
+USE_RV64=1 # Enable riscv64 CPU support
+USE_FPU=1  # Enable floating-point (F/D) CPU extensions
+
+# Infrastructure
+USE_LIB=1 # Enable installing a shared librvvm library
+USE_JNI=1 # Include native JNI bindings in shared librvvm (~1kb size overhead)
+USE_LIB_STATIC=0 # Enable installing a static librvvm library
+USE_ISOLATION=1  # Enable seccomp/pledge process isolation
+
+# Acceleration/accessibility
+USE_JIT=1 # Enable RVJIT accelerator (Ignored on unsupported host arches) 
+USE_GUI=1 # Enable GUI VM window (Graphical display & input)
+USE_NET=1 # Enable unprivileged userland networking stack
+
+USE_SDL=2 # Enable SDL1/SDL2 GUI backend based on the 1/2 value - enabled by default on MacOS, Serenity
+USE_X11=1 # Enable X11 GUI backend - enabled by default on Linux, *BSD, Solaris
+USE_WIN32_GUI=1 # Enable Win32 GUI backend - enabled by default on Windows
+USE_HAIKU_GUI=1 # Enable Haiku GUI backend - enabled by default on Haiku
+
+# Devices
+USE_FDT=1  # Enable automatic FDT generation, dtb file has to be manually passed otherwise
+USE_PCI=1  # Enable PCI support in ATA, etc devices
+USE_VFIO=1 # Enable VFIO PCI passthrough feature on Linux host
+```
+
+Example:
+```sh
+make USE_NET=0 USE_SDL=2 USE_VFIO=0
+```
+
 ### Building on Windows
 
 The same steps may be replicated using a MinGW build environment, such as [w64devkit](https://github.com/skeeto/w64devkit/releases).
