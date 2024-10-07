@@ -15,7 +15,7 @@ Usage: rvvm <firmware> [-m 256M] [-k kernel] [-i drive.img] ...
 
     <firmware>        Initial M-mode firmware (OpenSBI [+ U-Boot], etc)
     -k, -kernel ...  Optional S-mode kernel payload (Linux, U-Boot, etc)
-    -i, -image  ...  Attach preferred storage image (Currently NVMe)
+    -i, -image  ...  Attach preferred storage image (Currently as NVMe)
     -m, -mem 1G      Memory amount, default: 256M
     -s, -smp 4       Cores count, default: 1
     -rv32            Enable 32-bit RISC-V, 64-bit by default
