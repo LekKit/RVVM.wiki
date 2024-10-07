@@ -19,8 +19,8 @@ Usage: rvvm <firmware> [-m 256M] [-k kernel] [-i drive.img] ...
     -m, -mem 1G      Memory amount, default: 256M
     -s, -smp 4       Cores count, default: 1
     -rv32            Enable 32-bit RISC-V, 64-bit by default
-    -cmdline    ...  Override default kernel command line
-    -append     ...  Modify kernel command line
+    -cmdline    ...  Override payload kernel command line
+    -append     ...  Modify payload kernel command line
     -res 1280x720    Set display(s) resolution
     -poweroff_key    Send HID_KEY_POWER instead of exiting on GUI close
     -nvme       ...  Explicitly attach storage image as NVMe device
