@@ -49,7 +49,7 @@ Testing or debugging features:
     -sv57                          Enable SV57 MMU pagetable scheme
 ```
 
-## Recommended guest firmware & images
+## Recommended VM firmware
 
 ### Running generic distro images via U-Boot
 
@@ -71,7 +71,7 @@ Some users may wish to directly run a static Linux kernel payload via `-k` argum
 rvvm fw_jump.bin -k linux_6.10 -i rootfs.img
 ```
 
-### Recommended OS images
+## Recommended OS images
 
 #### Arch RISC-V: [archriscv.zip](https://github.com/LekKit/RVVM/releases/download/v0.6/archriscv.zip)
 ```sh
