@@ -4,9 +4,9 @@
 
 CLI Example: Launches a dual-core VM with 2 GiB of RAM, 1280x720 display.
 
-Runs OpenSBI + U-Boot firmware, Arch RISC-V guest.
+Runs OpenSBI + U-Boot firmware, Arch RISC-V guest. Forwards `127.0.0.1:2022` into guest SSH port.
 ```
-rvvm fw_payload.bin -i archriscv.img -m 2G -smp 2 -res 1280x720
+rvvm fw_payload.bin -i archriscv.img -m 2G -smp 2 -res 1280x720 -portfwd tcp/127.0.0.1:2022=22
 ```
 
 Extended help:
