@@ -50,3 +50,11 @@ Testing or debugging features:
 ```
 
 ## Recommended guest firmware & images
+
+### OpenSBI + U-Boot payload
+
+For most generic distro images, EFI firmware is needed. U-Boot works as a EFI implementation, and additionally supports `extlinux` scripts.
+
+As U-Boot runs in S-mode, it has to be used with an M-mode SBI implementation (OpenSBI, aka `fw_jump.bin`). The result is often combined into a single firmware file `fw_payload.bin`.
+
+Latest recommended EFI firmware: [fw_payload.bin](https://github.com/LekKit/patches-misc/releases/download/rvvm-uboot-2024.7/fw_payload.bin)
