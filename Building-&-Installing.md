@@ -19,14 +19,35 @@ Build process requires `make`, `git` and either `gcc` or `clang`.
 
 Additionally, `libx11-dev` or `libsdl2-dev` will be needed for the respective GUI backends to be built.
 
-The build system supports disabling/enabling features via useflags. Invoke `make help` target to show available useflags and targets. 
+### Building on Windows
 
-![image](https://github.com/user-attachments/assets/eef9dc3d-786c-4255-9909-3ff9928d87bd)
+The same steps may be replicated using a MinGW build environment, such as [w64devkit](https://github.com/skeeto/w64devkit/releases).
+
+### Cross-compilation
+
+To cross-compile RVVM for a different host architecture / operating system, simply pass the C compiler executable as `CC` variable.
+
+Sometimes passing the `OS` varible may be needed if cross-compiling to an OS the build system doesn't recognize yet.
+
+Examples:
+```sh
+make CC=x86_64-w64-mingw32-gcc
+```
+```sh
+make CC="zig cc -target aarch64-macos"
+```
+```
+make CC=riscv64-linux-gnu-gcc
+```
+```sh
+make CC=x86_64-unknown-redox OS=Redox
+```
 
 ### Explaining useflags
 
-Useflags are enabling/disabling features in RVVM at build time, for debugging / native code size reduction / disabling features possibly not supported on some host system. Useflag value 0 means "disabled".
+The build system supports disabling/enabling features via useflags (For debugging, binary size reduction). Invoke `make help` target to show available useflags and targets. 
 
+![image](https://github.com/user-attachments/assets/eef9dc3d-786c-4255-9909-3ff9928d87bd)
 
 List of useflags with their default values:
 ```sh
@@ -60,30 +81,6 @@ USE_VFIO=1 # Enable VFIO PCI passthrough feature on Linux host
 Example:
 ```sh
 make USE_NET=0 USE_SDL=2 USE_VFIO=0 USE_LIB_STATIC=1 install
-```
-
-### Building on Windows
-
-The same steps may be replicated using a MinGW build environment, such as [w64devkit](https://github.com/skeeto/w64devkit/releases).
-
-### Cross-compilation
-
-To cross-compile RVVM for a different host architecture / operating system, simply pass the C compiler executable as `CC` variable.
-
-Sometimes passing the `OS` varible may be needed if cross-compiling to an OS the build system doesn't recognize yet.
-
-Examples:
-```sh
-make CC=x86_64-w64-mingw32-gcc
-```
-```sh
-make CC="zig cc -target aarch64-macos"
-```
-```
-make CC=riscv64-linux-gnu-gcc
-```
-```sh
-make CC=x86_64-unknown-redox OS=Redox
 ```
 
 ## Building RVVM using CMake
