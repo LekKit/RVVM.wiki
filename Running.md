@@ -27,7 +27,6 @@ Usage: rvvm <firmware> [-m 256M] [-k kernel] [-i drive.img] ...
     -ata        ...  Explicitly attach storage image as ATA (IDE) device
     -nogui           Disable display GUI
     -nonet           Disable networking
-    -jitcache 16M    Per-core JIT cache size
     -serial     ...  Add more serial ports (Via pty/pipe path), or null
     -dtb        ...  Pass custom Device Tree Blob to the machine
     -dumpdtb    ...  Dump auto-generated DTB to file
@@ -42,6 +41,7 @@ Testing or development features:
     -rvjit_harvard                 Strict instruction cache flush checks (For guest debug, slow!)
     -rvjit_disable_rwx             Force W^X JIT heap allocation
     -rvjit_force_bmi2 [true/false] Force enable/disable BMI2 x86 extensions
+    -jitcache 16M                  Per-core JIT cache size (Scales with guest RAM by default)
     -sv48                          Enable SV48 MMU pagetable scheme
     -sv57                          Enable SV57 MMU pagetable scheme
 ```
