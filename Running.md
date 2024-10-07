@@ -5,14 +5,14 @@
 CLI Example: Launches a dual-core VM with 2 GiB of RAM, 1280x720 display.
 
 Runs OpenSBI + U-Boot firmware, Arch RISC-V guest. Forwards host `127.0.0.1:2022` into guest SSH port.
-```
+```sh
 rvvm fw_payload.bin -i archriscv.img -m 2G -smp 2 -res 1280x720 -portfwd tcp/127.0.0.1:2022=22
 ```
 
 Be aware that default 256M of guest RAM may not be enough for complex guests, like Ubuntu.
 
 Extended help:
-```
+```sh
 Usage: rvvm <firmware> [-m 256M] [-k kernel] [-i drive.img] ...
 
     <firmware>       Initial M-mode firmware (OpenSBI [+ U-Boot], etc)
@@ -38,7 +38,7 @@ Usage: rvvm <firmware> [-m 256M] [-k kernel] [-i drive.img] ...
 ```
 
 Testing or debugging features:
-```
+```sh
     -noisolation                   Disable seccomp/pledge isolation
     -nojit                         Disable RVJIT (For rvvm debug, slow!)
     -rvjit_harvard                 Strict instruction cache flush checks (For guest debug, slow!)
@@ -51,10 +51,22 @@ Testing or debugging features:
 
 ## Recommended guest firmware & images
 
-### OpenSBI + U-Boot payload
+### Running generic distro images via U-Boot
 
-For most generic distro images, EFI firmware is needed. U-Boot works as a EFI implementation, and additionally supports `extlinux` scripts.
+For most generic distro images, EFI firmware is needed. U-Boot works as EFI implementation, and additionally supports `extlinux` scripts.
 
-As U-Boot runs in S-mode, it has to be used with an M-mode SBI implementation (OpenSBI, aka `fw_jump.bin`). The result is often combined into a single firmware file `fw_payload.bin`.
+U-Boot runs in S-mode, thus it has to be used with an M-mode SBI implementation (OpenSBI, aka `fw_jump.bin`). The result is often combined into a single firmware file `fw_payload.bin`.
 
 Latest recommended EFI firmware: [fw_payload.bin](https://github.com/LekKit/patches-misc/releases/download/rvvm-uboot-2024.7/fw_payload.bin)
+
+```sh
+rvvm fw_payload.bin -i distro_image.img -m 2G
+```
+
+### Running kernel payloads manually
+
+Some users may wish to directly run a static Linux kernel payload via `-k` argument. It does still require OpenSBI, which may be either taken from their upstream release or downloaded here: [fw_jump.bin](https://github.com/LekKit/patches-misc/releases/download/rvvm-uboot-2024.7/fw_jump.bin)
+
+```sh
+rvvm fw_jump.bin -k linux_6.10 -i rootfs.img
+```
