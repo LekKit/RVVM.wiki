@@ -101,3 +101,20 @@ Credentials: `ubuntu`:`ubuntu`. This image is pretty bloated thus slow to boot.
 rvvm fw_payoad.bin -i FreeBSD-13.3-STABLE-riscv-riscv64.raw -m 2G
 ```
 Credentials: `root`:`root`. Run `kldload if_re` to load networking card driver.
+
+
+## Screenshots
+
+Arch RISC-V guest running Plasma 6 graphical session in RVVM:
+
+![image](https://github.com/user-attachments/assets/0df87917-67b3-4241-aa31-370e1b09cc91)
+
+Buildroot guest running DOOM Shareware in RVVM:
+
+![image](https://github.com/user-attachments/assets/d1e1c61a-934b-4d7e-bb66-b2edcf69c860)
+
+Photo of RVVM guest rendering graphics on a physical GPU with VFIO PCI passthrough:
+
+![image](https://github.com/user-attachments/assets/8e324d9d-a60a-418f-9215-a8ef048de8b8)
+
+
