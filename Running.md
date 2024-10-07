@@ -38,7 +38,7 @@ Usage: rvvm <firmware> [-m 256M] [-k kernel] [-i drive.img] ...
 Testing or debugging features:
 ```
     -noisolation                   Disable seccomp/pledge isolation
-    -nojit                         Disable RVJIT (For debug purposes, slow!)
+    -nojit                         Disable RVJIT (For rvvm debug, slow!)
     -rvjit_harvard                 Strict instruction cache flush checks (For guest debug, slow!)
     -rvjit_disable_rwx             Force W^X JIT heap allocation
     -rvjit_force_bmi2 [true/false] Force enable/disable BMI2 x86 extensions
