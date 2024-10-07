@@ -91,7 +91,7 @@ USE_VFIO=1 # Enable VFIO PCI passthrough feature on Linux host
 
 Example:
 ```sh
-make USE_NET=0 USE_SDL=2 USE_VFIO=0 USE_LIB_STATIC=1 install
+make USE_NET=0 USE_SDL=2 USE_VFIO=0 USE_LIB_STATIC=1 all lib
 ```
 
 ## Building RVVM using CMake
