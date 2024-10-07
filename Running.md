@@ -9,6 +9,8 @@ Runs OpenSBI + U-Boot firmware, Arch RISC-V guest. Forwards host `127.0.0.1:2022
 rvvm fw_payload.bin -i archriscv.img -m 2G -smp 2 -res 1280x720 -portfwd tcp/127.0.0.1:2022=22
 ```
 
+Be aware that default 256M of guest RAM may not be enough for complex guests, like Ubuntu.
+
 Extended help:
 ```
 Usage: rvvm <firmware> [-m 256M] [-k kernel] [-i drive.img] ...
