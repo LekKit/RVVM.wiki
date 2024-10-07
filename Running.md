@@ -23,6 +23,7 @@ Usage: rvvm <firmware> [-m 256M] [-k kernel] [-i drive.img] ...
     -append     ...  Modify payload kernel command line
     -res 1280x720    Set display(s) resolution
     -poweroff_key    Send HID_KEY_POWER instead of exiting on GUI close
+    -portfwd 8080=80 Port forward into guest (Extended form: tcp/127.0.0.1:8080=80)
     -nvme       ...  Explicitly attach storage image as NVMe device
     -ata        ...  Explicitly attach storage image as ATA (IDE) device
     -nogui           Disable display GUI
