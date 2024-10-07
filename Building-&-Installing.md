@@ -51,6 +51,11 @@ The build system supports disabling/enabling features via useflags (For debuggin
 
 List of useflags with their default values:
 ```sh
+# Debugging
+USE_DEBUG=0          # Build optimized release with debug symbols
+USE_DEBUG_FULL=0     # Build unoptimized -Og full debug build, not for production use!
+USE_SPINLOCK_DEBUG=1 # Enable deadlock debugging (Minimal runtime overhead, recommended for production)
+
 # CPU features
 USE_RV32=1 # Enable riscv32 CPU support
 USE_RV64=1 # Enable riscv64 CPU support
