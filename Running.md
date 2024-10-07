@@ -70,3 +70,11 @@ Some users may wish to directly run a static Linux kernel payload via `-k` argum
 ```sh
 rvvm fw_jump.bin -k linux_6.10 -i rootfs.img
 ```
+
+### Recommended OS images
+
+Arch RISC-V image: [archriscv.zip](https://github.com/LekKit/RVVM/releases/download/v0.6/archriscv.zip)
+
+Debian image (Lacks video drivers): [debian.zip](https://github.com/LekKit/RVVM/releases/download/v0.6/debian.zip)
+
+FreeBSD 13.1: [FreeBSD-13.3-STABLE-riscv-riscv64.raw.xz](https://download.freebsd.org/snapshots/VM-IMAGES/13.3-STABLE/riscv64/Latest/FreeBSD-13.3-STABLE-riscv-riscv64.raw.xz)
