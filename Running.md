@@ -73,8 +73,23 @@ rvvm fw_jump.bin -k linux_6.10 -i rootfs.img
 
 ### Recommended OS images
 
-Arch RISC-V image: [archriscv.zip](https://github.com/LekKit/RVVM/releases/download/v0.6/archriscv.zip)
+#### Arch RISC-V: [archriscv.zip](https://github.com/LekKit/RVVM/releases/download/v0.6/archriscv.zip)
 
-Debian image (Lacks video drivers): [debian.zip](https://github.com/LekKit/RVVM/releases/download/v0.6/debian.zip)
+Credentials: `root`:`riscv`
 
-FreeBSD 13.1: [FreeBSD-13.3-STABLE-riscv-riscv64.raw.xz](https://download.freebsd.org/snapshots/VM-IMAGES/13.3-STABLE/riscv64/Latest/FreeBSD-13.3-STABLE-riscv-riscv64.raw.xz)
+
+#### Debian (Lacks video drivers): [debian.zip](https://github.com/LekKit/RVVM/releases/download/v0.6/debian.zip)
+
+Credentials: `root`:`riscv`
+
+
+#### Ubuntu: [ubuntu-23.10-preinstalled-server-riscv64.img.xz](https://cdimage.ubuntu.com/releases/23.10/release/ubuntu-23.10-preinstalled-server-riscv64.img.xz)
+
+Press Enter over UART console when greeted with GRUB.
+
+Credentials: `ubuntu`:`ubuntu`. This image is pretty bloated thus slow to boot.
+
+
+#### FreeBSD: [FreeBSD-13.3-STABLE-riscv-riscv64.raw.xz](https://download.freebsd.org/snapshots/VM-IMAGES/13.3-STABLE/riscv64/Latest/FreeBSD-13.3-STABLE-riscv-riscv64.raw.xz)
+
+Credentials: `root`:`root`. Run `kldload if_re` to load networking card driver.
