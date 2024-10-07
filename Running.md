@@ -45,3 +45,5 @@ Testing or development features:
     -sv48                          Enable SV48 MMU pagetable scheme
     -sv57                          Enable SV57 MMU pagetable scheme
 ```
+
+## Recommended guest firmware & images
