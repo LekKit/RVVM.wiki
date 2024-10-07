@@ -11,10 +11,10 @@ rvvm fw_payload.bin -i archriscv.img -m 2G -smp 2 -res 1280x720
 
 Extended help:
 ```
-Usage: rvvm [bootrom] [-m 256M] [-k kernel] [-i drive.img] ...
+Usage: rvvm <bootrom> [-m 256M] [-k kernel] [-i drive.img] ...
 
-    [bootrom]        Initial M-mode firmware (OpenSBI, U-Boot, etc)
-    -k, -kernel ...  Load S-mode kernel payload (Linux, U-Boot, etc)
+    <bootrom>        Initial M-mode firmware (OpenSBI, U-Boot, etc)
+    -k, -kernel ...  Optional S-mode kernel payload (Linux, U-Boot, etc)
     -i, -image  ...  Attach preferred storage image (Currently NVMe)
     -m, -mem 1G      Memory amount, default: 256M
     -s, -smp 4       Cores count, default: 1
