@@ -90,9 +90,10 @@ rvvm fw_payload.bin -i debian.img -m 2G
 Credentials: `root`:`riscv`
 
 
-#### Ubuntu: [ubuntu-23.10-preinstalled-server-riscv64.img.xz](https://cdimage.ubuntu.com/releases/23.10/release/ubuntu-23.10-preinstalled-server-riscv64.img.xz)
+#### Ubuntu: [ubuntu-24.04.1-preinstalled-server-riscv64.img.xz](https://cdimage.ubuntu.com/releases/24.04.1/release/ubuntu-24.04.1-preinstalled-server-riscv64.img.xz)
 ```sh
-rvvm fw_payload.bin -i ubuntu-23.10-preinstalled-server-riscv64.img -m 2G -s 4
+xz -d ubuntu-24.04.1-preinstalled-server-riscv64.img.xz
+rvvm fw_payload.bin -i ubuntu-24.04.1-preinstalled-server-riscv64.img -m 2G -s 4
 ```
 Press Enter over UART console when greeted with GRUB.
 
