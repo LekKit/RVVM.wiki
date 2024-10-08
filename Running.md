@@ -78,6 +78,7 @@ rvvm fw_jump.bin -k linux_6.10 -i rootfs.img
 
 #### Arch RISC-V: [archriscv.zip](https://github.com/LekKit/RVVM/releases/download/v0.6/archriscv.zip)
 ```sh
+unzip archriscv.zip && rm archriscv.zip
 rvvm fw_payload.bin -i archriscv.img -m 2G
 ```
 Credentials: `root`:`riscv`
@@ -85,6 +86,7 @@ Credentials: `root`:`riscv`
 
 #### Debian (Lacks video drivers): [debian.zip](https://github.com/LekKit/RVVM/releases/download/v0.6/debian.zip)
 ```sh
+unzip debian.zip && rm debian.zip
 rvvm fw_payload.bin -i debian.img -m 2G
 ```
 Credentials: `root`:`riscv`
@@ -102,6 +104,7 @@ Credentials: `ubuntu`:`ubuntu`. This image is pretty bloated thus slow to boot.
 
 #### FreeBSD: [FreeBSD-13.3-STABLE-riscv-riscv64.raw.xz](https://download.freebsd.org/snapshots/VM-IMAGES/13.3-STABLE/riscv64/Latest/FreeBSD-13.3-STABLE-riscv-riscv64.raw.xz)
 ```
+xz -d FreeBSD-13.3-STABLE-riscv-riscv64.raw.xz
 rvvm fw_payoad.bin -i FreeBSD-13.3-STABLE-riscv-riscv64.raw -m 2G
 ```
 Credentials: `root`:`root`. Run `kldload if_re` to load networking card driver.
