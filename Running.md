@@ -111,7 +111,7 @@ xz -d FreeBSD-14.1-STABLE-riscv-riscv64.raw.xz
 
 rvvm fw_payoad.bin -i FreeBSD-14.1-STABLE-riscv-riscv64.raw -m 2G -nonet
 ```
-Credentials: `root`:`root`. Due to FreeBSD 14 regression, networking crashes the guest kernel: https://bugs.freebsd.org/bugzilla/show_bug.cgi?id=275920
+Credentials: `root`:`root`. Due to FreeBSD 14 regression, `if_re` driver crashes the guest kernel: https://bugs.freebsd.org/bugzilla/show_bug.cgi?id=275920
 
 
 ## Screenshots
