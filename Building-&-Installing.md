@@ -29,6 +29,8 @@ Additionally, `libx11-dev` or `libsdl2-dev` will be needed for the respective GU
 
 The same steps may be replicated using a MinGW build environment, such as [w64devkit](https://github.com/skeeto/w64devkit/releases).
 
+There is no need to install SDL libraries as RVVM has a self-contained Win32 GUI backend.
+
 ### Cross-compilation
 
 To cross-compile RVVM for a different host architecture / operating system, simply pass the C compiler executable as `CC` variable.
