@@ -105,13 +105,13 @@ Press Enter over UART console when greeted with GRUB.
 Credentials: `ubuntu`:`ubuntu`. This image is pretty bloated thus slow to boot.
 
 
-#### FreeBSD: [FreeBSD-13.3-STABLE-riscv-riscv64.raw.xz](https://download.freebsd.org/snapshots/VM-IMAGES/13.3-STABLE/riscv64/Latest/FreeBSD-13.3-STABLE-riscv-riscv64.raw.xz)
+#### FreeBSD: [FreeBSD-14.1-STABLE-riscv-riscv64.raw.xz](https://download.freebsd.org/snapshots/VM-IMAGES/14.1-STABLE/riscv64/Latest/FreeBSD-14.1-STABLE-riscv-riscv64.raw.xz)
 ```
-xz -d FreeBSD-13.3-STABLE-riscv-riscv64.raw.xz
+xz -d FreeBSD-14.1-STABLE-riscv-riscv64.raw.xz
 
-rvvm fw_payoad.bin -i FreeBSD-13.3-STABLE-riscv-riscv64.raw -m 2G
+rvvm fw_payoad.bin -i FreeBSD-14.1-STABLE-riscv-riscv64.raw -m 2G
 ```
-Credentials: `root`:`root`. Run `kldload if_re` to load networking card driver.
+Credentials: `root`:`root`. Due to FreeBSD 14 regression, networking crashes the guest kernel.
 
 
 ## Screenshots
