@@ -109,9 +109,9 @@ Credentials: `ubuntu`:`ubuntu`. This image is pretty bloated thus slow to boot.
 ```
 xz -d FreeBSD-14.1-STABLE-riscv-riscv64.raw.xz
 
-rvvm fw_payoad.bin -i FreeBSD-14.1-STABLE-riscv-riscv64.raw -m 2G
+rvvm fw_payoad.bin -i FreeBSD-14.1-STABLE-riscv-riscv64.raw -m 2G -nonet
 ```
-Credentials: `root`:`root`. Due to FreeBSD 14 regression, networking crashes the guest kernel.
+Credentials: `root`:`root`. Due to FreeBSD 14 regression, networking crashes the guest kernel: https://bugs.freebsd.org/bugzilla/show_bug.cgi?id=275920
 
 
 ## Screenshots
