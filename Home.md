@@ -26,7 +26,8 @@ Other means of enhancing security include strict codestyle & compiler warning po
 ## Features
 
 ### Machine emulation
-- Fullly spec-compliant **rv64gcb** RISC-V CPU emulation with optional JIT acceleration, and a 32-bit RISC-V variant
+- Fully spec-compliant **rv64imafdcb** instruction set, Zkr/Zicbom/Zicboz/Sstc extensions, riscv32 mode
+- Tracing JIT with x86_64, ARM64, RISC-V backends - Faster than QEMU TCG
 - SMP (multi-core) support, ACLINT MSWI/MTIMER, PLIC interrupt controller
 - PCIe Express bus
 - NVMe storage drives, TRIM support (Deallocate space on host), fast multi-threaded IO
@@ -34,8 +35,12 @@ Other means of enhancing security include strict codestyle & compiler warning po
 - Framebuffer graphics (simplefb / EFIFB), VM display GUI
 - I2C-HID input devices, host cursor passthrough/grab modes
 - VFIO PCIe passthrough on Linux hosts (Allows GPU acceleration, access to host USB devices via XHCI passthrough)
-- NS16550A UART terminal, Goldfish & DS1742 Real-time clock, Syscon poweroff/reset
+- NS16550A UART terminal
+- OpenCores I2C controller (Found on HiFive SoCs)
+- Goldfish & DS1742 Real-time clock
+- Syscon poweroff/reset
 - Firmware MTD flash device
+- SiFive GPIO
 
 ### Library API
 - Construct multiple virtual machines in one process
@@ -48,5 +53,6 @@ Other means of enhancing security include strict codestyle & compiler warning po
 ### Legacy (but still usable) features
 - PS2 input devices
 - IDE ATA storage disk
+- OpenCores Ethernet NIC (10 Mbps)
 - Linux TAP networking backend (See [#84](https://github.com/LekKit/RVVM/issues/84))
 - RVJIT backends for i386, arm32, riscv32 (Can only accelerate riscv32 guests, arm32 backend unmaintained)
