@@ -31,7 +31,7 @@ Other means of enhancing security include strict codestyle & compiler warning po
 - SMP (multi-core) support, ACLINT MSWI/MTIMER, PLIC interrupt controller
 - PCIe Express bus
 - NVMe storage drives, TRIM support (Deallocate space on host), fast multi-threaded IO
-- Networking over Realtek RTL8169, userland TCP/IP networking stack with epoll/kqueue support
+- Realtek RTL8169 10 Gbps NIC, userland TCP/IP networking stack with epoll/kqueue support
 - Framebuffer graphics (simplefb / EFIFB), VM display GUI
 - I2C-HID input devices, host cursor passthrough/grab modes
 - VFIO PCIe passthrough on Linux hosts (Allows GPU acceleration, access to host USB devices via XHCI passthrough)
