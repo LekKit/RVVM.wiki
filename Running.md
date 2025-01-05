@@ -120,6 +120,10 @@ Arch RISC-V guest running Plasma 6 graphical session in RVVM:
 
 ![image](https://github.com/user-attachments/assets/f04cbbbb-db76-4940-b055-191a0e794741)
 
+Haiku RISC-V guest (X512 fork, upstream almost works) in RVVM:
+
+![image](https://github.com/user-attachments/assets/3a7d3f22-c363-4cdf-b62e-8dcd79a1d882)
+
 Buildroot guest running DOOM Shareware in RVVM:
 
 ![image](https://github.com/user-attachments/assets/d1e1c61a-934b-4d7e-bb66-b2edcf69c860)
