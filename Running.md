@@ -1,9 +1,10 @@
 ## Running RVVM
 
-Emscripten online demo (Very slow due to lack of JIT):
+### Emscripten online demo (Very slow due to lack of JIT):
 
 [![Demo](https://img.shields.io/badge/Check%20it%20out-WASM%20Demo-red?style=for-the-badge)](https://lekkit.github.io/test/index.html)
 
+### Running natively
 Example: Launches a dual-core VM with 2 GiB of RAM, 1280x720 display.
 
 Runs OpenSBI + U-Boot firmware, Arch RISC-V guest. Forwards host `127.0.0.1:2022` into guest SSH port.
@@ -117,7 +118,7 @@ Credentials: `root`:`root`. Due to FreeBSD 14 regression, `if_re` driver crashes
 
 Arch RISC-V guest running Plasma 6 graphical session in RVVM:
 
-![image](https://github.com/user-attachments/assets/0df87917-67b3-4241-aa31-370e1b09cc91)
+![image](https://github.com/user-attachments/assets/f04cbbbb-db76-4940-b055-191a0e794741)
 
 Buildroot guest running DOOM Shareware in RVVM:
 
