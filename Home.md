@@ -47,7 +47,7 @@ Other means of enhancing security include strict codestyle & compiler warning po
 - Construct multiple virtual machines in one process
 - Per-machine options (Amount of RAM, cores, JIT cache)
 - HID, Framebuffer, Chardev APIs for custom GUI/Terminals
-- MMIO, DMA, Interrupt APIs for implementing new devices
+- PCI, MMIO, DMA, Interrupt APIs for implementing new devices
 - Device Tree generation
 - Userland emulation API (Run RISC-V thread contexts inside a host process)
 
