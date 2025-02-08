@@ -28,8 +28,9 @@ Other means of enhancing security include strict codestyle & compiler warning po
 ### Machine emulation
 - Fully spec-compliant **rv64imafdcb** instruction set, Zkr/Zicbom/Zicboz/Sstc extensions, riscv32 mode
 - Tracing JIT with x86_64, ARM64, RISC-V backends - Faster than QEMU TCG
-- SMP (multi-core) support, ACLINT MSWI/MTIMER, PLIC interrupt controller
-- PCIe Express bus
+- RISC-V Advanced Interrupt Architecture (IMSIC + APLIC) support, as well as legacy PLIC + ACLINT
+- SMP (Multi-core processor) support
+- PCI Express bus with support for INTx/MSI/MSI-X interrupts
 - NVMe storage drives, TRIM support (Deallocate space on host), fast multi-threaded IO
 - Realtek RTL8169 10 Gbps NIC, userland TCP/IP networking stack with epoll/kqueue support
 - Framebuffer graphics (simplefb / EFIFB), VM display GUI
@@ -46,12 +47,12 @@ Other means of enhancing security include strict codestyle & compiler warning po
 - Construct multiple virtual machines in one process
 - Per-machine options (Amount of RAM, cores, JIT cache)
 - HID, Framebuffer, Chardev APIs for custom GUI/Terminals
-- MMIO, DMA, interrupt APIs for implementing new devices
+- MMIO, DMA, Interrupt APIs for implementing new devices
 - Device Tree generation
 - Userland emulation API (Run RISC-V thread contexts inside a host process)
 
-### Legacy (but still usable) features
-- PS2 input devices
+### Legacy (But still usable) features
+- PS2 mouse/keyboard input devices
 - IDE ATA storage disk
 - OpenCores Ethernet NIC (10 Mbps)
 - Linux TAP networking backend (See [#84](https://github.com/LekKit/RVVM/issues/84))
