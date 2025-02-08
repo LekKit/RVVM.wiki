@@ -24,6 +24,7 @@ Usage: rvvm <firmware> [-m 256M] [-k kernel] [-i drive.img] ...
     -m, -mem 1G      Memory amount, default: 256M
     -s, -smp 4       Cores count, default: 1
     -rv32            Enable 32-bit RISC-V, 64-bit by default
+    -riscv_aia       Enable RISC-V AIA (IMSIC + APLIC), defaults to PLIC
     -cmdline    ...  Override payload kernel command line
     -append     ...  Modify payload kernel command line
     -res 1280x720    Set display(s) resolution
@@ -52,6 +53,10 @@ Testing or debugging features:
     -sv48                          Enable SV48 MMU pagetable scheme
     -sv57                          Enable SV57 MMU pagetable scheme
 ```
+
+### Exiting
+
+Pressing `Ctrl+A; X` over the terminal should exit RVVM immediately. It also exits upon closing a GUI window, unless `-poweroff_key` argument has been passed, which will cause RVVM to instead send a graceful poweroff request to the guest upon window close.
 
 ## Recommended VM firmware
 
