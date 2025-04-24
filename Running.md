@@ -137,4 +137,6 @@ Photo of RVVM guest rendering graphics on a physical GPU with VFIO PCI passthrou
 
 ![image](https://github.com/user-attachments/assets/8e324d9d-a60a-418f-9215-a8ef048de8b8)
 
+RVVM running Haiku RISC-V guest on a Windows NT4 host with networking
 
+![image_2025-04-24_16-00-33](https://github.com/user-attachments/assets/6a1fc653-73c7-48e0-aae5-b983623a55d1)
