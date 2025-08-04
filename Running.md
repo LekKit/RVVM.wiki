@@ -100,11 +100,11 @@ rvvm fw_payload.bin -i debian.img -m 2G
 Credentials: `root`:`riscv`
 
 
-#### Ubuntu: [ubuntu-24.10-preinstalled-server-riscv64.img.xz](https://cdimage.ubuntu.com/releases/24.10/release/ubuntu-24.10-preinstalled-server-riscv64.img.xz)
+#### Ubuntu: [ubuntu-25.04-preinstalled-server-riscv64.img.xz](https://cdimage.ubuntu.com/releases/25.04/release/ubuntu-25.04-preinstalled-server-riscv64.img.xz)
 ```sh
-xz -d ubuntu-24.10-preinstalled-server-riscv64.img.xz
+xz -d ubuntu-25.04-preinstalled-server-riscv64.img.xz
 
-rvvm fw_payload.bin -i ubuntu-24.10-preinstalled-server-riscv64.img -m 2G -s 4
+rvvm fw_payload.bin -i ubuntu-25.04-preinstalled-server-riscv64.img -m 2G -s 4
 ```
 
 Credentials: `ubuntu`:`ubuntu`. This image is pretty bloated, thus boots somewhat slowly.
