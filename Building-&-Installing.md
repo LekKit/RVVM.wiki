@@ -61,7 +61,7 @@ make install PREFIX=~/.local
 
 The same steps may be replicated using a MinGW build environment, such as [w64devkit](https://github.com/skeeto/w64devkit/releases), [mingw-w64](https://github.com/niXman/mingw-builds-binaries/releases) or [llvm-mingw](https://github.com/mstorsjo/llvm-mingw/releases), which bin directory has to be added to PATH.
 
-The `make` command might need to be substituted to `mingw32-make`:
+The `make` command should be substituted to `mingw32-make`:
 
 ```sh
 cd RVVM-staging
