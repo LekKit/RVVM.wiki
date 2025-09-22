@@ -59,7 +59,12 @@ make install PREFIX=~/.local
 
 ### Building on Windows
 
-The same steps may be replicated using a MinGW build environment, such as [mingw-w64](https://github.com/niXman/mingw-builds-binaries/releases) or [w64devkit](https://github.com/skeeto/w64devkit/releases). The `make` command might need to be substituted to `mingw32-make`.
+The same steps may be replicated using a MinGW build environment, such as [mingw-w64](https://github.com/niXman/mingw-builds-binaries/releases) or [w64devkit](https://github.com/skeeto/w64devkit/releases). The `make` command might need to be substituted to `mingw32-make`:
+
+```sh
+cd RVVM-staging
+mingw32-make
+```
 
 ### Cross-compilation
 
