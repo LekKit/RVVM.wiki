@@ -61,7 +61,7 @@ make CC="x86_64-unknown-redox"
 
 ### Extended build system use
 
-The build system supports disabling/enabling features via useflags (For debugging, testing, binary size reduction). Invoke `make help` target to show available useflags and targets. 
+The build system supports disabling/enabling features via useflags (For debugging, disabling optional libraries, binary size reduction). Invoke `make help` target to show available useflags and targets. 
 
 ![image](https://github.com/user-attachments/assets/72777e82-41cd-4ccc-bc24-443edc0cfde8)
 
