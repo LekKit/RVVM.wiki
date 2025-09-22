@@ -41,6 +41,22 @@ cd release.linux.x86_64
 
 The release directory and binaries are suffixed with the host OS / arch by default.
 
+### Installing
+
+```sh
+make install PREFIX="pkg"
+```
+
+NOTE: The `make install` target is provided to be used by your distribution packaging mechanism via setting `DESTDIR` and `PREFIX` variables. Refer to your distribution documentation on how to set this up.
+
+Do not perform a system-wide install directly, unless you know what you're doing.
+
+You may install locally for your user, the maintenance is up to you then:
+
+```sh
+make install PREFIX=~/.local
+```
+
 ### Building on Windows
 
 The same steps may be replicated using a MinGW build environment, such as [w64devkit](https://github.com/skeeto/w64devkit/releases).
