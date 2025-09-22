@@ -170,6 +170,10 @@ cd build
 ./rvvm -h
 ```
 
-CMake build system supports same useflags as Make.
+CMake build system supports same useflags as Make, but with a slightly different syntax:
+
+```sh
+cmake -S. -Bbuild -DUSE_WAYLAND=OFF
+```
 
 It is also possible to build on Windows using CMake + MSVC, but it's recommended to use GCC/Clang toolchains due to better optimizations and coverage.
