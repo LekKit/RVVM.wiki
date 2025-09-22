@@ -20,7 +20,7 @@ sudo apt install git build-essential libx11-dev libxext-dev libwayland-dev libxk
 
 ### Arch
 ```sh
-sudo apt pacman -S git base-devel libx11 libxext wayland libxkbcommon
+sudo pacman -S git base-devel libx11 libxext wayland libxkbcommon
 ```
 
 ### MacOS
