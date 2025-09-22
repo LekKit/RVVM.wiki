@@ -39,7 +39,7 @@ cd release.linux.x86_64
 ./rvvm_x86_64 -h
 ```
 
-Build process requires `make`, `git` and either `gcc` or `clang`.
+The release directory and binaries are suffixed with the host OS / arch by default.
 
 ### Building on Windows
 
