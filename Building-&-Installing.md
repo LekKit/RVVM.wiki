@@ -59,55 +59,109 @@ make CC="riscv64-linux-gnu-gcc"
 make CC="x86_64-unknown-redox"
 ```
 
-### Explaining useflags
+### Extended build system use
 
 The build system supports disabling/enabling features via useflags (For debugging, binary size reduction). Invoke `make help` target to show available useflags and targets. 
 
-![image](https://github.com/user-attachments/assets/eef9dc3d-786c-4255-9909-3ff9928d87bd)
+![image](https://github.com/user-attachments/assets/72777e82-41cd-4ccc-bc24-443edc0cfde8)
 
-List of useflags with their default values:
+<details>
+  <summary>List of useflags with their default values</summary>
+
+#### Compile options
 ```sh
-# Debugging
-USE_DEBUG=0          # Build optimized release with debug symbols
-USE_DEBUG_FULL=0     # Build unoptimized -Og full debug build, not for production use!
-USE_SPINLOCK_DEBUG=1 # Enable deadlock debugging (Minimal runtime overhead, recommended for production)
-
-# CPU features
-USE_RV32=1 # Enable riscv32 CPU support
-USE_RV64=1 # Enable riscv64 CPU support
-USE_FPU=1  # Enable floating-point (F/D) CPU extensions
-
-# Infrastructure
-USE_LIB=1 # Enable installing a shared librvvm library
-USE_JNI=1 # Include native JNI bindings in shared librvvm (~1kb size overhead)
-USE_LIB_STATIC=0 # Enable installing a static librvvm library
-USE_ISOLATION=1  # Enable seccomp/pledge process isolation
-
-# Acceleration/accessibility
-USE_JIT=1 # Enable RVJIT accelerator (Ignored on unsupported host arches) 
-USE_GUI=1 # Enable GUI VM window (Graphical display & input)
-USE_NET=1 # Enable unprivileged userland networking stack
-
-USE_SDL=2 # Enable SDL1/SDL2 GUI backend based on the 1/2 value - enabled by default on MacOS, Serenity
-USE_X11=1 # Enable X11 GUI backend - enabled by default on Linux, *BSD, Solaris
-USE_WIN32_GUI=1 # Enable Win32 GUI backend - enabled by default on Windows
-USE_HAIKU_GUI=1 # Enable Haiku GUI backend - enabled by default on Haiku
-
-# Devices
-USE_FDT=1  # Enable automatic FDT generation, dtb file has to be manually passed otherwise
-USE_PCI=1  # Enable PCI support in ATA, etc devices
-USE_VFIO=1 # Enable VFIO PCI passthrough feature on Linux host
+USE_LTO         = 1 # Use Link-Time Optimizations
+USE_LIB         = 1 # Build shared libraries
+USE_LIB_STATIC  = 0 # Build static libraries
+USE_LIB_SHARING = 1 # Link to shared project libraries
+USE_DEBUG       = 0 # Optimized build with debug info
+USE_DEBUG_FULL  = 0 # Full debug build without optimizations
 ```
+#### Warning / Static analysis / Sanitizer options
+```sh
+USE_WARNS    = 4 # Warning level
+USE_ANALYZER = 0 # Use Clang Static Analyzer / GCC static analyzer
+USE_UBSAN    = 0 # Use UndefinedBehaviorSanitizer
+USE_ASAN     = 0 # Use AddressSanitizer
+USE_TSAN     = 0 # Use ThreadSanitizer
+USE_MSAN     = 0 # Use MemorySanitizer (Clang-only)
+```
+#### CPU features
+```sh
+USE_RV32 = 1 # Support riscv32imacb guests
+USE_RV64 = 1 # Support riscv64imacb guests
+USE_FPU  = 1 # Support FPU extensions
+USE_RVV  = 0 # Support Vector extension
+```
+#### Usability features
+```sh
+USE_GUI     = 1 # Enable guest display GUI
+USE_X11     = 1 # Enable X11 GUI backend - Picked by per-platform basis
+USE_WAYLAND = 1 # Enable Wayland GUI backend - Picked by per-platform basis
+USE_SDL     = 2 # Enable SDL GUI backend - Picked by per-platform basis
+USE_NET     = 1 # Enable networking support
+USE_SOUND   = 0 # Enable sound support
+USE_GDBSTUB = 1 # Support debugging the guest via GDB remote protocol
+```
+#### Board features
+```sh
+USE_FDT  = 1 # Enable Flattened Device Tree automatic generation
+USE_VFIO = 1 # Support PCIe VFIO pass-through on Linux hosts
+```
+#### Infrastructure
+```sh
+USE_INFRA_TESTS = 0 # Build infrastructure tests
+USE_LIBS_PROBE  = 0 # Probe libraries in runtime instead of linking - Enabled in CI
+USE_LOCK_DEBUG  = 1 # Runtime lock debugging & locking debug info
+USE_ISOLATION   = 1 # Process isolation via seccomp/pledge
+USE_JNI         = 1 # Enable JNI support in librvvm
+```
+#### Acceleration
+```sh
+USE_JIT = 1 # Just-in-time translation - Enabled by default on x86_64, arm64, riscv64
+USE_KVM = 0 # WIP
+```
+#### Misc toggles for debugging host platform/compiler issues
+```sh
+USE_NO_STACKTRACE = 0 # Disable post-mortem crash stacktraces
+USE_NO_DLIB       = 0 # Disable dynamic library probing via dlsym()/GetProcAddress()
+USE_STDIO         = 0 # Use non-threaded stdio backend for disk IO (Instead of Win32/POSIX)
+USE_SELECT        = 0 # Use select() event interface for networking (Instead of epoll/kqueue)
+
+USE_SOFT_FPU_WRAP = 0 # Wrap native floating-point types into bitcasted representation - Enabled by default on i386 / m68k
+USE_SOFT_FPU_FENV = 0 # Emulate FPU exceptions (Note this isn't soft-fp, and still fairly fast)
+
+USE_NO_THREAD_LOCAL = 0 # Disable THREAD_LOCAL attribute usage
+USE_NO_BUILD_ASSERT = 0 # Disable build-time assertions
+USE_NO_RANDSTRUCT   = 0 # Disable struct randomization
+USE_NO_ALIGN_TYPE   = 0 # Disable type alignment
+USE_NO_SRC_OPT      = 0 # Disable per-source manual optimization level
+USE_NO_FUNC_OPT     = 0 # Disable per-function manual optimization level
+USE_NO_PREFETCH     = 0 # Disable __builtin_prefetch()
+USE_NO_LIKELY       = 0 # Disable __builtin_expect()
+USE_NO_FORCEINLINE  = 0 # Disable force inlining
+USE_NO_NOINLINE     = 0 # Disable force un-inlining
+USE_NO_SLOW_PATH    = 0 # Disable slow_path attribute
+USE_NO_FLATTEN      = 0 # Disable flatten_calls attribute
+
+USE_NO_GNU_ATOMICS   = 0 # Disable GNU __atomic, even if determined to be supported
+USE_NO_C11_ATOMICS   = 0 # Disable C11 <stdatomic.h>, even if determined to be supported
+USE_NO_SYNC_ATOMICS  = 0 # Disable GNU __sync, even if determined to be supported
+USE_NO_WIN32_ATOMICS = 0 # Disable Win32 Interlocked atomics, even if determined to be supported
+USE_NO_LIBATOMIC     = 0 # Disable libatomic fallback, falling back to global-lock atomics
+```
+
+</details>
 
 Example:
 ```sh
-make USE_NET=0 USE_SDL=2 USE_VFIO=0 USE_LIB_STATIC=1 all lib
+make USE_NET=0 USE_SDL=2 USE_VFIO=0 USE_LIB_STATIC=1
 ```
 
 ## Building RVVM using CMake
 
 For some developers and environments it might be more convenient to use CMake:
-```
+```sh
 git clone https://github.com/LekKit/RVVM
 cd RVVM
 cmake -S. -Bbuild
