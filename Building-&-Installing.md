@@ -1,6 +1,6 @@
 ## Get binaries from CI
 
-Staging branch is continuously built in GitHub CI for Linux x (x86_64/arm64/riscv64/i386), Windows (x86_64/arm64/i386), MacOS (x86_64/arm64), FreeBSD (x86_64), OpenBSD (x86_64).
+Staging branch is continuously built in GitHub CI for Linux (x86_64/arm64/riscv64/i386), Windows (x86_64/arm64/i386), MacOS (x86_64/arm64), FreeBSD (x86_64), OpenBSD (x86_64).
 
 [![Artifacts](https://img.shields.io/badge/BIN-Artifacts-orange?style=for-the-badge)](https://nightly.link/LekKit/RVVM/workflows/build/staging) 
 [![Release](https://img.shields.io/badge/BIN-Release-green?style=for-the-badge)](https://github.com/LekKit/RVVM/releases) 
