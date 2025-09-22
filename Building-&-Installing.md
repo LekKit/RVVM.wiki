@@ -61,13 +61,33 @@ make CC="x86_64-unknown-redox"
 
 ### Extended build system use
 
-The build system supports disabling/enabling features via useflags (For debugging, disabling optional libraries, binary size reduction). Invoke `make help` target to show available useflags and targets. 
+The build system supports disabling/enabling features via useflags (For debugging, disabling optional libraries, binary size reduction).
+
+Invoke `make help` target to show available useflags and targets. 
 
 ![image](https://github.com/user-attachments/assets/72777e82-41cd-4ccc-bc24-443edc0cfde8)
 
 <details>
-  <summary>List of useflags with their default values</summary>
+  <summary>List of build configuration flags</summary>
 
+#### Build paths
+```sh
+BUILDDIR # Build directory, defaults for example to `release.windows.x86_64`
+```
+#### Target options (Deduced automatically except in rare edge cases)
+```sh
+CC           = cc         # C compiler
+CXX          = c++        # C++ compiler
+PKG_CONFIG   = pkg-config # Package config tool (pkg-config)
+CPPFLAGS     =            # User-supplied additional C/C++ preprocessor flags
+CFLAGS       =            # User-supplied additional C/C++ optimization/warning flags
+LDFLAGS      =            # User-supplied additional linker flags
+OS           =            # Target operating system
+ARCH         =            # Target architecture
+CC_BRAND     =            # Compiler brand (gcc/clang/cosmocc/tcc...)
+CC_VERSION   =            # Compiler version
+GIT_DESCRIBE =            # Git version as produced by `git describe --tags --always --long --dirty`
+```
 #### Compile options
 ```sh
 USE_LTO         = 1 # Use Link-Time Optimizations
@@ -86,6 +106,12 @@ USE_ASAN     = 0 # Use AddressSanitizer
 USE_TSAN     = 0 # Use ThreadSanitizer
 USE_MSAN     = 0 # Use MemorySanitizer (Clang-only)
 ```
+
+</details>
+
+<details>
+  <summary>List of project feature useflags</summary>
+
 #### CPU features
 ```sh
 USE_RV32 = 1 # Support riscv32imacb guests
