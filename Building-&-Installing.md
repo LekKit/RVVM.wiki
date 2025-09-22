@@ -41,8 +41,6 @@ cd release.linux.x86_64
 
 Build process requires `make`, `git` and either `gcc` or `clang`.
 
-Additionally, `libx11-dev` or `libsdl2-dev` will be needed for the respective GUI backends to be built.
-
 ### Building on Windows
 
 The same steps may be replicated using a MinGW build environment, such as [w64devkit](https://github.com/skeeto/w64devkit/releases).
