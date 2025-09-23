@@ -91,13 +91,14 @@ rvvm fw_payload.bin -i archriscv.img -m 2G
 Credentials: `root`:`riscv`
 
 
-#### Debian (Lacks video drivers): [debian.zip](https://github.com/LekKit/RVVM/releases/download/v0.6/debian.zip)
-```sh
-unzip debian.zip && rm debian.zip
+#### Debian installer: [debian-testing-riscv64-netinst.iso](https://cdimage.debian.org/cdimage/weekly-builds/riscv64/iso-cd/debian-testing-riscv64-netinst.iso)
 
-rvvm fw_payload.bin -i debian.img -m 2G
+You will need additional disk image to install Debian on.
+```sh
+truncate debian-riscv64.img -s 16G
+
+rvvm fw_payload.bin -i debian-testing-riscv64-netinst.iso -i debian-riscv64.img -s 2 -m 2G
 ```
-Credentials: `root`:`riscv`
 
 
 #### Ubuntu: [ubuntu-25.04-preinstalled-server-riscv64.img.xz](https://cdimage.ubuntu.com/releases/25.04/release/ubuntu-25.04-preinstalled-server-riscv64.img.xz)
