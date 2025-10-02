@@ -15,7 +15,7 @@ Officially maintained AUR package exists (Staging `rvvm-git`).
 
 ### Debian based (Ubuntu, Mint, etc)
 ```sh
-sudo apt install git build-essential libx11-dev libxext-dev libwayland-dev libxkbcommon-dev
+sudo apt install git build-essential pkgconf libx11-dev libxext-dev libwayland-dev libxkbcommon-dev
 ```
 
 ### Arch
