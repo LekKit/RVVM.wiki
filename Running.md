@@ -66,7 +66,7 @@ For most generic distro images, EFI firmware is needed. U-Boot works as EFI impl
 
 U-Boot runs in S-mode, thus it has to be used with an M-mode SBI implementation (OpenSBI, aka `fw_jump.bin`). The result is often combined into a single firmware file `fw_payload.bin`.
 
-Latest recommended EFI firmware: [fw_payload.bin](https://github.com/LekKit/patches-misc/releases/download/rvvm-uboot-2024.7/fw_payload.bin)
+Latest recommended EFI firmware: [fw_payload.bin](https://github.com/LekKit/archriscv-scriptlet/releases/download/2026.01/fw_payload.bin)
 
 ```sh
 rvvm fw_payload.bin -i distro_image.img -m 2G
@@ -82,11 +82,11 @@ rvvm fw_jump.bin -k linux_6.10 -i rootfs.img
 
 ## Recommended OS images
 
-#### Arch RISC-V: [archriscv.zip](https://github.com/LekKit/RVVM/releases/download/v0.6/archriscv.zip)
+#### Arch RISC-V: [archriscv-2026-01-07-4g.zip](https://github.com/LekKit/archriscv-scriptlet/releases/download/2026.01/archriscv-2026-01-07-4g.zip)
 ```sh
-unzip archriscv.zip && rm archriscv.zip
+unzip archriscv-2026-01-07-4g.zip && rm archriscv-2026-01-07-4g.zip
 
-rvvm fw_payload.bin -i archriscv.img -m 2G
+rvvm fw_payload.bin -i archriscv-2026-01-07-4g.img -m 2G
 ```
 Credentials: `root`:`riscv`
 
