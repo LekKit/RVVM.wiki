@@ -105,19 +105,20 @@ rvvm fw_payload.bin -i debian-testing-riscv64-netinst.iso -i debian-riscv64.img 
 ```sh
 xz -d ubuntu-25.04-preinstalled-server-riscv64.img.xz
 
-rvvm fw_payload.bin -i ubuntu-25.04-preinstalled-server-riscv64.img -m 2G -s 4
+rvvm fw_payload.bin -i ubuntu-25.04-preinstalled-server-riscv64.img -m 2G -smp 4
 ```
 
-Credentials: `ubuntu`:`ubuntu`. This image is pretty bloated, thus boots somewhat slowly.
+Credentials: `ubuntu`:`ubuntu`. This image is somewhat bloated, thus boots kinda slowly.
 
 
-#### FreeBSD: [FreeBSD-14.1-STABLE-riscv-riscv64.raw.xz](https://download.freebsd.org/snapshots/VM-IMAGES/14.1-STABLE/riscv64/Latest/FreeBSD-14.1-STABLE-riscv-riscv64.raw.xz)
+#### FreeBSD: [FreeBSD-15.0-STABLE-riscv-riscv64-zfs.raw.xz](https://download.freebsd.org/snapshots/VM-IMAGES/15.0-STABLE/riscv64/Latest/FreeBSD-15.0-STABLE-riscv-riscv64-zfs.raw.xz)
 ```
-xz -d FreeBSD-14.1-STABLE-riscv-riscv64.raw.xz
+xz -d FreeBSD-15.0-STABLE-riscv-riscv64-zfs.raw.xz
+truncate -l 16G FreeBSD-15.0-STABLE-riscv-riscv64-zfs.raw
 
-rvvm fw_payoad.bin -i FreeBSD-14.1-STABLE-riscv-riscv64.raw -m 2G -nonet
+rvvm fw_payoad.bin -i FreeBSD-15.0-STABLE-riscv-riscv64-zfs.raw -m 2G -smp 2 -nogui
 ```
-Credentials: `root`:`root`. Due to FreeBSD 14 regression, `if_re` driver crashes the guest kernel: https://bugs.freebsd.org/bugzilla/show_bug.cgi?id=275920
+Credentials: `root`:`root`.
 
 
 ## Screenshots
